@@ -5,8 +5,16 @@
   <meta name="robots" content="noindex,nofollow,noarchive"><meta name="googlebot" content="noindex,nofollow,noarchive">
   <title>Visitor Analytics | OZZO Taxi</title>
   <link rel="icon" href="/images/favicon.svg"><link rel="stylesheet" href="/visitors/visitors.css?v=20261221-2">
-  <style>[hidden]{display:none!important}</style>
-  <script defer src="/visitors/visitors.js?v=20261221-1"></script>
+  <style>
+    [hidden]{display:none!important}
+    .refresh{position:relative;overflow:hidden;min-width:105px}
+    .refresh.refreshing{color:transparent;cursor:wait}
+    .refresh.refreshing::after{content:"🚕";position:absolute;left:-28px;top:50%;font-size:1.35rem;line-height:1;transform:translateY(-50%);animation:taxi-refresh 1s ease-in-out infinite}
+    .refresh.updated{background:#198f50}
+    @keyframes taxi-refresh{from{left:-28px}to{left:calc(100% + 6px)}}
+    @media(prefers-reduced-motion:reduce){.refresh.refreshing::after{left:50%;animation:none;transform:translate(-50%,-50%)}}
+  </style>
+  <script defer src="/visitors/visitors.js?v=20261221-2"></script>
 </head>
 <body>
   <main>
