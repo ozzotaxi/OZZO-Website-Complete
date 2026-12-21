@@ -80,11 +80,10 @@ async function authenticated(req: Request) {
   const token = req.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
   if (!token || token.length < 40) return null;
   const tokenHash = await digest(token);
-  const uaHash = await digest(req.headers.get("user-agent") || "unknown");
   const { data } = await supabase.from("dashboard_sessions")
-    .select("token_hash,last_seen_at,expires_at,user_agent_hash").eq("token_hash", tokenHash).maybeSingle();
+    .select("token_hash,last_seen_at,expires_at").eq("token_hash", tokenHash).maybeSingle();
   const now = Date.now();
-  if (!data || data.user_agent_hash !== uaHash || new Date(data.expires_at).getTime() <= now || now - new Date(data.last_seen_at).getTime() > 20 * 60_000) {
+  if (!data || new Date(data.expires_at).getTime() <= now || now - new Date(data.last_seen_at).getTime() > 20 * 60_000) {
     if (data) await supabase.from("dashboard_sessions").delete().eq("token_hash", tokenHash);
     return null;
   }
@@ -151,7 +150,10 @@ Deno.serve(async (req) => {
     const token = base64(crypto.getRandomValues(new Uint8Array(48))).replace(/[+/=]/g, "");
     const tokenHash = await digest(token);
     const uaHash = await digest(ua);
-    await supabase.from("dashboard_sessions").insert({ token_hash: tokenHash, user_agent_hash: uaHash, expires_at: new Date(Date.now() + 8 * 60 * 60_000).toISOString() });
+    const { error: sessionError } = await supabase.from("dashboard_sessions").insert({
+      token_hash: tokenHash, user_agent_hash: uaHash, expires_at: new Date(Date.now() + 8 * 60 * 60_000).toISOString(),
+    });
+    if (sessionError) return response(origin, 503, { error: "Unable to start a secure session" });
     return response(origin, 200, { token, inactivity_minutes: 20 });
   }
 
