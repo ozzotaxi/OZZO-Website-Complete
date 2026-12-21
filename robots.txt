@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /visitors
 Sitemap: https://www.ozzotaxi.com/sitemap.xml

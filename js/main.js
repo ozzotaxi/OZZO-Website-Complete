@@ -21,9 +21,6 @@ document.addEventListener("DOMContentLoaded", () => {
     .querySelectorAll("[data-email-link]")
     .forEach((e) => (e.href = `mailto:${OZZO_SETTINGS.email}`));
   document
-    .querySelectorAll("[data-whatsapp-link]")
-    .forEach((e) => (e.href = OZZO_SETTINGS.whatsappLink));
-  document
     .querySelectorAll("[data-book-link]")
     .forEach((e) => (e.href = OZZO_SETTINGS.bookNowLink));
   document

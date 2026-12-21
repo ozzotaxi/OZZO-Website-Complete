@@ -262,6 +262,7 @@ const GOOGLE_MAPS_API_KEY = "AIzaSyBSUexy01jGVSWtkAHym1pjbXjRMKaujGM";
 
   async function calculateRoute(event) {
     event.preventDefault();
+    document.dispatchEvent(new CustomEvent("ozzo:quote-request"));
     result.hidden = true;
     const pickupAddress = pickupInput.value.trim();
     const destinationAddress = destinationInput.value.trim();
@@ -314,6 +315,7 @@ const GOOGLE_MAPS_API_KEY = "AIzaSyBSUexy01jGVSWtkAHym1pjbXjRMKaujGM";
       document.querySelector("[data-result-destination]").textContent = destinationAddress;
       routeSummary.hidden = false;
       result.hidden = false;
+      document.dispatchEvent(new CustomEvent("ozzo:quote-completed"));
       const holidayDataCoversDate = state.holidays.available && state.holidays.years.has(dateInput.value.slice(0, 4));
       const holidayNote = !holidayDataCoversDate && dateInput.value.slice(5) !== "12-25" && dateInput.value.slice(5) !== "01-01" && localDate(dateInput.value)?.getDay() !== 0
         ? " Bank-holiday data is currently unavailable, so confirm the applicable tariff when booking."
