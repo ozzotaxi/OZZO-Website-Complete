@@ -6,7 +6,7 @@
   let token = sessionStorage.getItem(tokenKey), range = localStorage.getItem("ozzo_dashboard_range") || "today", timer;
   const labels = {
     unique_visitors:"Unique visitors",total_visits:"Total visits",page_views:"Page views",book_clicks:"Book Now clicks",
-    app_download_clicks:"Download App clicks",apple_download_clicks:"Apple link clicks",android_download_clicks:"Android link clicks",
+    app_download_clicks:"Download App clicks",
     call_clicks:"Call Now clicks",quote_requests:"Quote requests",quote_completed:"Completed quotes",email_clicks:"Email clicks",drive_with_us:"Drive With Us"
   };
   async function call(route, body, auth = true) {
